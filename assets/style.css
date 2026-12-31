@@ -16,6 +16,7 @@
 html { background: var(--void); scrollbar-color: var(--red) var(--void); }
 body { margin: 0; color: var(--text); font: 400 18px/1.55 Geist, "Segoe UI", sans-serif; overflow-x: clip; min-height: 100vh; display: flex; flex-direction: column; }
 main { flex: 1; }
+main:focus { outline: none; }
 h1, h2, h3, p, ul, ol, dl, dd, figure { margin: 0; }
 ul, ol { padding: 0; list-style: none; }
 h1, h2, h3, .button, .num { font-family: Tektur, "Arial Narrow", sans-serif; font-weight: 600; line-height: 1; text-wrap: balance; }
@@ -183,9 +184,10 @@ dd { color: var(--soft); }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Pages change with a sliced glitch */
-  ::view-transition-old(root) { animation: tear-out .28s steps(5) both; }
-  ::view-transition-new(root) { animation: tear-in .42s steps(7) both; }
+  /* Pages change with a sliced glitch, kept very short so it never holds up a click */
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: .14s; }
+  ::view-transition-old(root) { animation: tear-out .08s steps(2) both; }
+  ::view-transition-new(root) { animation: tear-in .14s steps(4) both; }
   /* Panels slide in as they enter the screen, where the browser supports it */
   @supports (animation-timeline: view()) {
     .project .view, .project .copy, .job, .index li, dl > div { animation: enter linear both; animation-timeline: view(); animation-range: entry 0% entry 45%; }

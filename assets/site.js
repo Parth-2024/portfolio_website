@@ -83,6 +83,8 @@
 
   // ---------- Canvas helper ----------
   // draw(c, w, h, t, p): p.x and p.y are pixels inside the canvas; p.in says whether the pointer is over it
+  const running = [];
+  const stopScenes = () => { running.splice(0).forEach(stop => stop()); };
   const scene = (host, draw) => {
     const el = document.createElement('canvas'), c = el.getContext('2d'), p = { x: 0, y: 0, in: false };
     el.setAttribute('aria-hidden', 'true');
@@ -91,20 +93,22 @@
     const paint = () => { if (w && h) { c.clearRect(0, 0, w, h); draw(c, w, h, t, p); } };
     const loop = now => {
       if (!seen || document.hidden) { on = false; return; }
-      t += Math.min(0.05, (now - last) / 1000);
+      t += Math.max(0, Math.min(0.05, (now - last) / 1000));
       last = now;
       paint();
       requestAnimationFrame(loop);
     };
     const wake = () => { if (!still && seen && !on) { on = true; last = performance.now(); requestAnimationFrame(loop); } };
-    new ResizeObserver(() => {
+    const size = new ResizeObserver(() => {
       const k = Math.min(devicePixelRatio || 1, 2);
       w = el.clientWidth; h = el.clientHeight;
       el.width = w * k; el.height = h * k;
       c.setTransform(k, 0, 0, k, 0, 0);
       paint();
-    }).observe(host);
-    new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); }).observe(host);
+    }), view = new IntersectionObserver(([e]) => { seen = e.isIntersecting; wake(); });
+    size.observe(host);
+    view.observe(host);
+    running.push(() => { seen = false; size.disconnect(); view.disconnect(); document.removeEventListener('visibilitychange', wake); });
     document.addEventListener('visibilitychange', wake);
     if (!still) host.addEventListener('pointermove', e => {
       const r = el.getBoundingClientRect();
@@ -157,84 +161,6 @@
       for (const [x, y, s] of spots) c.fillRect(x - s / 2, y - s / 2, s, s);
     };
   };
-
-  // ---------- Home: the symbol over Nueva York, with a target on each project ----------
-  const hero = $('.hero');
-  if (hero) {
-    const targets = $$('.target');
-    const spots = [[-0.74, 0.4], [0.74, 0.4], [0, 0.56], innerWidth < 700 ? [0, -0.2] : [0.3, -0.62]];
-    let key = '', city, symbol, place, active = -1;
-
-    const layer = (w, h, base, color, seed, wide, lit) => {
-      const el = document.createElement('canvas');
-      el.width = w * 1.12; el.height = h;
-      const c = el.getContext('2d');
-      let x = -20, i = 0;
-      while (x < el.width) {
-        const bw = wide * (0.5 + noise(i, seed)), bh = h * base * (0.55 + 0.75 * noise(i, seed + 9)), top = h - bh, cut = bw * 0.35;
-        c.fillStyle = color;
-        c.beginPath();
-        c.moveTo(x, h);
-        if (i % 3 === 0) { c.lineTo(x, top + cut); c.lineTo(x + cut, top); c.lineTo(x + bw, top); }
-        else if (i % 3 === 1) { c.lineTo(x, top); c.lineTo(x + bw - cut, top); c.lineTo(x + bw, top + cut); }
-        else { c.lineTo(x, top); c.lineTo(x + bw * 0.42, top); c.lineTo(x + bw * 0.46, top - bh * 0.22); c.lineTo(x + bw * 0.5, top); c.lineTo(x + bw, top); }
-        c.lineTo(x + bw, h);
-        c.fill();
-        c.fillStyle = lit;
-        for (let y = top + cut + 10; y < h; y += 11) {
-          if (noise(y, i + seed) > 0.5) continue;
-          const s = noise(i, y) * bw * 0.6;
-          c.fillRect(x + 5 + s, y, Math.min(bw - s - 10, 4 + noise(y, i) * bw * 0.35), 2);
-        }
-        x += bw + 3 + noise(i, seed + 4) * wide * 0.25;
-        i++;
-      }
-      return el;
-    };
-
-    const build = (w, h) => {
-      const phone = w < 700, size = phone ? Math.min(w * 0.5, h * 0.235) : Math.min(h * 0.45, w * 0.32);
-      place = { x: phone ? w * 0.5 : w * 0.66, y: phone ? h * 0.435 : h * 0.47, size };
-      symbol = pixelSymbol(place.x, place.y, size, Math.max(5, size / 46));
-      city = [layer(w, h, 0.62, '#3a1450', 3, 70, '#ff5a7a55'), layer(w, h, 0.42, '#1d0e3d', 5, 96, '#6f8cff77'), layer(w, h, 0.22, '#0c0822', 8, 130, '#ff24408c')];
-      targets.forEach((a, i) => { a.style.left = place.x + spots[i][0] * size + 'px'; a.style.top = place.y - spots[i][1] * size + 'px'; });
-    };
-    const lock = i => { if (i !== active) { active = i; targets.forEach((a, k) => a.classList.toggle('on', k === i)); } };
-    targets.forEach((a, i) => a.addEventListener('focus', () => lock(i)));
-
-    let sway = 0;
-    scene(hero, (c, w, h, t, p) => {
-      if (key !== w + 'x' + h) { key = w + 'x' + h; build(w, h); }
-      const sky = c.createLinearGradient(0, 0, 0, h);
-      sky.addColorStop(0, '#0b0a2c'); sky.addColorStop(0.45, '#34104f'); sky.addColorStop(0.78, '#a3163f'); sky.addColorStop(1, '#ff4b3e');
-      c.fillStyle = sky;
-      c.fillRect(0, 0, w, h);
-      sway += ((p.in ? p.x / w - 0.5 : Math.sin(t * 0.25) * 0.3) - sway) * 0.05;
-      city.forEach((img, i) => {
-        c.drawImage(img, -w * 0.06 - sway * (14 + i * 26), 0);
-        if (i === 2) return;
-        for (let lane = 0; lane < 3; lane++) {                       // flying traffic between the towers
-          const y = h * (0.5 + i * 0.17 + lane * 0.055), way = (lane + i) % 2 ? 1 : -1;
-          c.fillStyle = way > 0 ? '#ffd9d0' : '#7fe9ff';
-          for (let k = 0; k < 9; k++) {
-            const x = ((noise(k, lane + i * 7) * 1.3 + way * t * (0.02 + 0.012 * lane)) % 1.3 + 1.3) % 1.3;
-            c.fillRect(x * w - w * 0.15, y + Math.sin(x * 5 + lane) * 7, 13 + i * 9, 2);
-          }
-        }
-      });
-      symbol(c, t, p, 3 + split * 1.4, Math.min(1, t / 1.1));
-      const shade = c.createLinearGradient(0, h * 0.55, 0, h);
-      shade.addColorStop(0, '#08061400'); shade.addColorStop(1, '#080614d9');
-      c.fillStyle = shade;
-      c.fillRect(0, h * 0.55, w, h * 0.45);
-      if (p.in) {
-        const d = targets.map((_, i) => Math.hypot(p.x - place.x - spots[i][0] * place.size, p.y - place.y + spots[i][1] * place.size));
-        const near = d.indexOf(Math.min(...d));
-        if (d[near] < place.size * 0.7) return lock(near);
-      }
-      if (!targets.includes(document.activeElement)) lock(still ? 2 : Math.floor(t / 2.4) % targets.length);
-    });
-  }
 
   // ---------- Pictures for each project ----------
   const bracket = (c, x, y, w, h, color, l = 12) => {
@@ -346,45 +272,198 @@
       label(c, '> ' + text + (t % 1 < 0.5 ? '_' : ''), w * 0.07 + 18, y, WHITE, 'left', w < 420 ? 15 : 19);
     }
   };
-  $$('.view[data-pic]').forEach(el => scene(el, pictures[el.dataset.pic]));
 
-  // ---------- Contact: spider symbols ripple out from the pointer ----------
-  const signal = $('.signal');
-  if (signal) {
-    scene(signal, (c, w, h, t, p) => {
-      const x = p.in ? p.x : w * 0.84, y = p.in ? p.y : h * (w < 700 ? 0.82 : 0.4), far = Math.hypot(w, h) * 0.75, n = 6;
-      for (let i = 0; i < n; i++) {
-        const k = still ? (i + 1) / n : ((t * 0.13 + i / n) % 1), size = 26 + k * far * 0.55, tone = 1 - k;
-        for (const [color, d] of [[BLUE, 1], [RED, -1]]) {
-          c.save();
-          c.globalCompositeOperation = 'lighter';
-          c.globalAlpha = tone * 0.6;
-          c.translate(x + d * (2 + k * 16), y);
-          c.scale(size, size);
-          c.lineWidth = 2 / size;
-          c.strokeStyle = color;
-          c.stroke(symbolPath);
-          c.restore();
+  // ---------- Start everything that belongs to the page on screen ----------
+  const mount = () => {
+    // ---------- Home: the symbol over Nueva York, with a target on each project ----------
+    const hero = $('.hero');
+    if (hero) {
+      const targets = $$('.target');
+      const spots = [[-0.74, 0.4], [0.74, 0.4], [0, 0.56], innerWidth < 700 ? [0, -0.2] : [0.3, -0.62]];
+      let key = '', city, symbol, place, active = -1;
+
+      const layer = (w, h, base, color, seed, wide, lit) => {
+        const el = document.createElement('canvas');
+        el.width = w * 1.12; el.height = h;
+        const c = el.getContext('2d');
+        let x = -20, i = 0;
+        while (x < el.width) {
+          const bw = wide * (0.5 + noise(i, seed)), bh = h * base * (0.55 + 0.75 * noise(i, seed + 9)), top = h - bh, cut = bw * 0.35;
+          c.fillStyle = color;
+          c.beginPath();
+          c.moveTo(x, h);
+          if (i % 3 === 0) { c.lineTo(x, top + cut); c.lineTo(x + cut, top); c.lineTo(x + bw, top); }
+          else if (i % 3 === 1) { c.lineTo(x, top); c.lineTo(x + bw - cut, top); c.lineTo(x + bw, top + cut); }
+          else { c.lineTo(x, top); c.lineTo(x + bw * 0.42, top); c.lineTo(x + bw * 0.46, top - bh * 0.22); c.lineTo(x + bw * 0.5, top); c.lineTo(x + bw, top); }
+          c.lineTo(x + bw, h);
+          c.fill();
+          c.fillStyle = lit;
+          for (let y = top + cut + 10; y < h; y += 11) {
+            if (noise(y, i + seed) > 0.5) continue;
+            const s = noise(i, y) * bw * 0.6;
+            c.fillRect(x + 5 + s, y, Math.min(bw - s - 10, 4 + noise(y, i) * bw * 0.35), 2);
+          }
+          x += bw + 3 + noise(i, seed + 4) * wide * 0.25;
+          i++;
         }
-      }
-    });
-    const copy = $('#copy');
-    copy.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText('parthjain2005@gmail.com'); copy.textContent = 'Copied'; }
-      catch { copy.textContent = 'Select the address to copy it'; }
-      setTimeout(() => { copy.textContent = 'Copy address'; }, 2500);
-    });
-  }
+        return el;
+      };
 
-  // ---------- Skills table: light up the whole column ----------
-  const table = $('table');
-  if (table) {
-    const clear = () => table.querySelectorAll('.lit').forEach(x => x.classList.remove('lit'));
-    table.addEventListener('pointerover', e => {
-      const cell = e.target.closest('td, thead th');
-      clear();
-      if (cell?.cellIndex) for (const row of table.rows) row.cells[cell.cellIndex].classList.add('lit');
-    });
-    table.addEventListener('pointerleave', clear);
+      const build = (w, h) => {
+        const phone = w < 700, size = phone ? Math.min(w * 0.5, h * 0.235) : Math.min(h * 0.45, w * 0.32);
+        place = { x: phone ? w * 0.5 : w * 0.66, y: phone ? h * 0.435 : h * 0.47, size };
+        symbol = pixelSymbol(place.x, place.y, size, Math.max(5, size / 46));
+        city = [layer(w, h, 0.62, '#3a1450', 3, 70, '#ff5a7a55'), layer(w, h, 0.42, '#1d0e3d', 5, 96, '#6f8cff77'), layer(w, h, 0.22, '#0c0822', 8, 130, '#ff24408c')];
+        targets.forEach((a, i) => { a.style.left = place.x + spots[i][0] * size + 'px'; a.style.top = place.y - spots[i][1] * size + 'px'; });
+      };
+      const lock = i => { if (i !== active) { active = i; targets.forEach((a, k) => a.classList.toggle('on', k === i)); } };
+      targets.forEach((a, i) => a.addEventListener('focus', () => lock(i)));
+
+      let sway = 0;
+      scene(hero, (c, w, h, t, p) => {
+        if (key !== w + 'x' + h) { key = w + 'x' + h; build(w, h); }
+        const sky = c.createLinearGradient(0, 0, 0, h);
+        sky.addColorStop(0, '#0b0a2c'); sky.addColorStop(0.45, '#34104f'); sky.addColorStop(0.78, '#a3163f'); sky.addColorStop(1, '#ff4b3e');
+        c.fillStyle = sky;
+        c.fillRect(0, 0, w, h);
+        sway += ((p.in ? p.x / w - 0.5 : Math.sin(t * 0.25) * 0.3) - sway) * 0.05;
+        city.forEach((img, i) => {
+          c.drawImage(img, -w * 0.06 - sway * (14 + i * 26), 0);
+          if (i === 2) return;
+          for (let lane = 0; lane < 3; lane++) {                       // flying traffic between the towers
+            const y = h * (0.5 + i * 0.17 + lane * 0.055), way = (lane + i) % 2 ? 1 : -1;
+            c.fillStyle = way > 0 ? '#ffd9d0' : '#7fe9ff';
+            for (let k = 0; k < 9; k++) {
+              const x = ((noise(k, lane + i * 7) * 1.3 + way * t * (0.02 + 0.012 * lane)) % 1.3 + 1.3) % 1.3;
+              c.fillRect(x * w - w * 0.15, y + Math.sin(x * 5 + lane) * 7, 13 + i * 9, 2);
+            }
+          }
+        });
+        symbol(c, t, p, 3 + split * 1.4, Math.min(1, t / 1.1));
+        const shade = c.createLinearGradient(0, h * 0.55, 0, h);
+        shade.addColorStop(0, '#08061400'); shade.addColorStop(1, '#080614d9');
+        c.fillStyle = shade;
+        c.fillRect(0, h * 0.55, w, h * 0.45);
+        if (p.in) {
+          const d = targets.map((_, i) => Math.hypot(p.x - place.x - spots[i][0] * place.size, p.y - place.y + spots[i][1] * place.size));
+          const near = d.indexOf(Math.min(...d));
+          if (d[near] < place.size * 0.7) return lock(near);
+        }
+        if (!targets.includes(document.activeElement)) lock(still ? 2 : Math.floor(t / 2.4) % targets.length);
+      });
+    }
+
+    $$('.view[data-pic]').forEach(el => scene(el, pictures[el.dataset.pic]));
+
+    // ---------- Contact: spider symbols ripple out from the pointer ----------
+    const signal = $('.signal');
+    if (signal) {
+      scene(signal, (c, w, h, t, p) => {
+        const x = p.in ? p.x : w * 0.84, y = p.in ? p.y : h * (w < 700 ? 0.82 : 0.4), far = Math.hypot(w, h) * 0.75, n = 6;
+        for (let i = 0; i < n; i++) {
+          const k = still ? (i + 1) / n : ((t * 0.13 + i / n) % 1), size = 26 + k * far * 0.55, tone = 1 - k;
+          for (const [color, d] of [[BLUE, 1], [RED, -1]]) {
+            c.save();
+            c.globalCompositeOperation = 'lighter';
+            c.globalAlpha = tone * 0.6;
+            c.translate(x + d * (2 + k * 16), y);
+            c.scale(size, size);
+            c.lineWidth = 2 / size;
+            c.strokeStyle = color;
+            c.stroke(symbolPath);
+            c.restore();
+          }
+        }
+      });
+      const copy = $('#copy');
+      copy.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText('parthjain2005@gmail.com'); copy.textContent = 'Copied'; }
+        catch { copy.textContent = 'Select the address to copy it'; }
+        setTimeout(() => { copy.textContent = 'Copy address'; }, 2500);
+      });
+    }
+
+    // ---------- Skills table: light up the whole column ----------
+    const table = $('table');
+    if (table) {
+      const clear = () => table.querySelectorAll('.lit').forEach(x => x.classList.remove('lit'));
+      table.addEventListener('pointerover', e => {
+        const cell = e.target.closest('td, thead th');
+        clear();
+        if (cell?.cellIndex) for (const row of table.rows) row.cells[cell.cellIndex].classList.add('lit');
+      });
+      table.addEventListener('pointerleave', clear);
+    }
+  };
+  mount();
+
+  // ---------- Fast page changes ----------
+  // The other pages load quietly in the background. A click swaps the content in place, so nothing reloads.
+  const nameOf = url => url.pathname.split('/').pop() || 'index.html';
+  const PAGES = ['index.html', 'projects.html', 'experience.html', 'about.html', 'contact.html'];
+  const main = $('#main'), store = new Map(), base = new URL('.', location.href);
+  let here = nameOf(location), turn = 0;
+  if (!PAGES.includes(here)) here = 'index.html';
+
+  const load = name => {
+    if (!store.has(name)) store.set(name, fetch(new URL(name, base)).then(r => {
+      if (!r.ok) throw new Error(r.status);
+      return r.text();
+    }).then(html => new DOMParser().parseFromString(html, 'text/html')).catch(error => { store.delete(name); throw error; }));
+    return store.get(name);
+  };
+
+  const show = async (name, hash, top) => {
+    const mine = ++turn;
+    let page;
+    try { page = await load(name); }
+    catch { location.href = name + hash; return; }          // offline or opened as a file: use a normal page load
+    if (mine !== turn) return;
+    const swap = () => {
+      stopScenes();
+      main.replaceChildren(...[...page.querySelector('#main').childNodes].map(n => document.importNode(n, true)));
+      document.title = page.title;
+      here = name;
+      $$('.bar a').forEach(a => a.getAttribute('href') === name ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
+      mount();
+      const target = hash && document.getElementById(hash.slice(1));
+      if (target) target.scrollIntoView({ behavior: 'instant' }); else scrollTo({ top, behavior: 'instant' });
+      lastY = scrollY;
+      main.focus({ preventScroll: true });
+    };
+    if (document.startViewTransition && !still) document.startViewTransition(swap).finished.catch(() => {});
+    else swap();
+  };
+
+  // Remember where each page was scrolled to, for the back and forward buttons
+  const remember = (method, url) => {
+    try { history[method]({ page: here, top: scrollY }, '', url); return true; } catch { return false; }
+  };
+  try { history.scrollRestoration = 'manual'; } catch {}
+  remember('replaceState');
+  let noting;
+  addEventListener('scroll', () => { clearTimeout(noting); noting = setTimeout(() => remember('replaceState'), 150); }, { passive: true });
+
+  document.addEventListener('click', e => {
+    const a = e.target.closest?.('a[href]');
+    if (!a || a.target || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const url = new URL(a.getAttribute('href'), base), name = nameOf(url);
+    if (url.origin !== base.origin || !PAGES.includes(name) || a.getAttribute('href').startsWith('#')) return;
+    if (location.protocol === 'file:') return;
+    e.preventDefault();
+    clearTimeout(noting);
+    if (name === here && !url.hash) { scrollTo({ top: 0, behavior: 'instant' }); return; }
+    remember('replaceState');
+    try { history.pushState({ page: name, top: 0 }, '', name + url.hash); } catch {}
+    show(name, url.hash, 0);
+  });
+  addEventListener('popstate', e => {
+    clearTimeout(noting);
+    const name = e.state?.page || nameOf(location);
+    if (e.state && PAGES.includes(name)) show(name, '', e.state.top || 0);
+  });
+  if (location.protocol !== 'file:') {
+    const warm = () => PAGES.forEach(name => { load(name).catch(() => {}); });
+    (window.requestIdleCallback || setTimeout)(warm);
   }
 }
