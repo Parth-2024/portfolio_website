@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <title>Projects by Parth Jain</title>
-<meta name="claude:search" content="Personal portfolio website of Parth Jain, an AI engineering student, styled as a Spider-Man comic. Five pages with 3D scenes cover projects, experience, skills and contact details.">
+<meta name="claude:search" content="Personal portfolio website of Parth Jain, an AI engineering student, in a futuristic 2D Spider-Man 2099 style. Five pages cover projects, experience, skills and contact details, with tracking brackets and red and blue colour splits.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="TechDawn, an AI lead qualification platform, Netra and PC Assistant.">
 <meta property="og:title" content="Projects by Parth Jain">
 <meta property="og:description" content="TechDawn, an AI lead qualification platform, Netra and PC Assistant.">
-<meta name="theme-color" content="#d3121f">
+<meta name="theme-color" content="#080614">
 <link rel="icon" href="assets/spider.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow:wght@500;600;700&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500&family=Tektur:wght@600&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 <script>try { sessionStorage.getItem('seen') || document.documentElement.classList.add('loading'); } catch {}</script>
 </head>
@@ -31,72 +31,81 @@
     <a href="about.html">About</a>
     <a href="contact.html">Contact</a>
   </nav>
+  <p class="clock read" aria-hidden="true"></p>
 </header>
 
 <main id="main">
-<section class="opener red">
-  <div class="stage" data-scene="web" role="img" aria-label="A 3D spider on a web. It walks towards your pointer, and the web ripples when you click."></div>
-  <div class="title">
-    <h1>Projects</h1>
-    <p class="caption">Move around and the spider follows. Click to shake its web.</p>
-  </div>
+<section class="top">
+  <h1><span class="split" data-t="Projects">Projects</span></h1>
+  <span class="echo" aria-hidden="true"><b>Projects</b></span>
+  <span class="echo" aria-hidden="true"><b>Projects</b></span>
+  <span class="echo" aria-hidden="true"><b>Projects</b></span>
+  <p>Four things I built with AI. The pictures are drawings of each idea, and they react when you point at or touch them.</p>
 </section>
-
-<div class="page">
-  <article class="panel yellow dots" id="techdawn">
-    <div class="split">
-      <div>
-        <h2>TechDawn</h2>
-        <p>An Android app with one short tech news edition each morning, at the time you choose. It has an end, unlike a feed you keep scrolling.</p>
-        <ul class="facts">
-          <li>Each night a Gemini model reads a fixed list of tech news feeds and picks 10 to 15 stories.</li>
-          <li>Every story has a short summary, a link to its source and an AI voice recording.</li>
-          <li>A second tab ranks the top AI models for each kind of task, with paid and free options.</li>
-          <li>Search and saved stories work offline.</li>
-        </ul>
-        <p class="stack">Kotlin, Jetpack Compose, Python, Gemini API, GitHub Actions, Firebase</p>
-        <a class="more" href="https://github.com/Parth-2024/tech-news-app" target="_blank" rel="noopener">TechDawn on GitHub</a>
+  <div class="band" id="techdawn">
+    <article class="project">
+      <div class="view frame" data-pic="dawn" role="img" aria-label="A pixel sunrise over three lines of news."></div>
+      <div class="copy">
+      <h2><span class="split" data-t="TechDawn">TechDawn</span></h2>
+      <p class="lede">One short tech news edition each morning, at the time you choose. Unlike a feed, it has an end.</p>
+      <ul>
+        <li>Each night a Gemini model reads a fixed list of tech news feeds and picks 10 to 15 stories.</li>
+        <li>Every story has a short summary, a link to its source and an AI voice recording.</li>
+        <li>A second tab ranks the top AI models for each kind of task, with paid and free options.</li>
+        <li>Search and saved stories work offline.</li>
+      </ul>
+      <p class="tags"><span>Kotlin</span><span>Jetpack Compose</span><span>Python</span><span>Gemini API</span><span>GitHub Actions</span><span>Firebase</span></p>
+      <a class="go" href="https://github.com/Parth-2024/tech-news-app" target="_blank" rel="noopener">TechDawn on GitHub</a>
       </div>
-      <svg class="appicon" viewBox="16 16 76 76" role="img" aria-label="TechDawn app icon: a yellow sun rising over three white lines of text"><path fill="#1A5FD0" d="M0 0h108v108H0z"/><path fill="#FFD166" d="M36 51a18 18 0 0 1 36 0z"/><g fill="#fff"><rect x="26" y="55" width="56" height="6" rx="1.5"/><rect x="33" y="66" width="42" height="6" rx="1.5"/><rect x="41" y="77" width="26" height="6" rx="1.5"/></g></svg>
-    </div>
-  </article>
-  <article class="panel blue">
-    <div class="split">
-      <div>
-        <h2>AI Lead Qualification Platform</h2>
-        <p>It talks to incoming leads and works out which ones are worth following up. The agent is modular: its workflows, memory, prompts and model provider are separate parts.</p>
-        <p class="stack">Python, FastAPI, LangChain, SQL, LLMs</p>
+    </article>
+  </div>
+  <div class="band" id="leads">
+    <article class="project">
+      <div class="view frame" data-pic="agent" role="img" aria-label="A lead goes through a REST API to an agent, which uses memory, prompts and a model to reply."></div>
+      <div class="copy">
+      <h2><span class="split" data-t="AI Lead Qualification Platform">AI Lead Qualification Platform</span></h2>
+      <p class="lede">It talks to incoming leads and works out which ones are worth following up.</p>
+      <ul>
+        <li>A REST API takes in each message.</li>
+        <li>An agent workflow decides what to do next.</li>
+        <li>Memory and prompts add context from the conversation.</li>
+        <li>The model provider sits behind its own layer, separate from the rest.</li>
+      </ul>
+      <p class="tags"><span>Python</span><span>FastAPI</span><span>LangChain</span><span>SQL</span><span>LLMs</span></p>
       </div>
-      <ol class="steps" aria-label="How it works">
-        <li><b>A lead sends a message</b> through a REST API.</li>
-        <li><b>An agent workflow</b> decides what to do next.</li>
-        <li><b>Memory and prompts</b> add context from the conversation.</li>
-        <li><b>A language model</b> writes the reply.</li>
-      </ol>
-    </div>
-  </article>
-  <article class="panel six">
-    <h2>Netra</h2>
-    <p>An accessibility assistant that describes a visually impaired person's surroundings in context.</p>
-    <ol class="steps" aria-label="How it works">
-      <li><b>OpenCV</b> handles the camera image.</li>
-      <li><b>Gemini</b> interprets the scene.</li>
-      <li><b>Tuned prompts</b> keep the description relevant.</li>
-    </ol>
-    <p class="stack">Python, OpenCV, Gemini API, AWS</p>
-    <a class="more" href="https://github.com/Parth-2024/Netra" target="_blank" rel="noopener">Netra on GitHub</a>
-  </article>
-  <article class="panel six red">
-    <h2>PC Assistant</h2>
-    <p>A desktop assistant you talk to. It turns a spoken request into an action on your computer.</p>
-    <ol class="steps" aria-label="How it works">
-      <li><b>Your voice</b> gives the command.</li>
-      <li><b>Gemini</b> works out what you meant.</li>
-      <li><b>MongoDB</b> stores data between sessions.</li>
-    </ol>
-    <p class="stack">Python, Gemini API, MongoDB</p>
-  </article>
-</div>
+    </article>
+  </div>
+  <div class="band" id="netra">
+    <article class="project">
+      <div class="view frame" data-pic="vision" role="img" aria-label="A room where brackets find the cup, the door, the chair and the window, and describe each one."></div>
+      <div class="copy">
+      <h2><span class="split" data-t="Netra">Netra</span></h2>
+      <p class="lede">It describes a visually impaired person's surroundings in context.</p>
+      <ul>
+        <li>OpenCV handles the camera image.</li>
+        <li>Gemini interprets the scene.</li>
+        <li>Tuned prompts keep the description relevant.</li>
+      </ul>
+      <p class="tags"><span>Python</span><span>OpenCV</span><span>Gemini API</span><span>AWS</span></p>
+      <a class="go" href="https://github.com/Parth-2024/Netra" target="_blank" rel="noopener">Netra on GitHub</a>
+      </div>
+    </article>
+  </div>
+  <div class="band" id="pc">
+    <article class="project">
+      <div class="view frame" data-pic="voice" role="img" aria-label="A sound wave turns into a typed command."></div>
+      <div class="copy">
+      <h2><span class="split" data-t="PC Assistant">PC Assistant</span></h2>
+      <p class="lede">A desktop assistant you talk to. It turns a spoken request into an action on your computer.</p>
+      <ul>
+        <li>Your voice gives the command.</li>
+        <li>Gemini works out what you meant.</li>
+        <li>MongoDB stores data between sessions.</li>
+      </ul>
+      <p class="tags"><span>Python</span><span>Gemini API</span><span>MongoDB</span></p>
+      </div>
+    </article>
+  </div>
 </main>
 
 <footer>
@@ -106,10 +115,8 @@
     <li><a href="mailto:parthjain2005@gmail.com">Email</a></li>
     <li><a href="Parth_Jain_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
   </ul>
-  <p>Spider-Man belongs to Marvel. This is a fan-made theme, not an official site. The 2099 spider symbol was drawn by bashiyrmc.</p>
+  <p>Spider-Man 2099 belongs to Marvel. This is a fan-made theme, not an official site. Spider symbol drawn by bashiyrmc.</p>
 </footer>
-<script src="assets/three.min.js" defer></script>
-<script src="assets/scenes.js" defer></script>
 <script src="assets/site.js" defer></script>
 </body>
 </html>

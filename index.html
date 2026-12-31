@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <title>Parth Jain</title>
-<meta name="claude:search" content="Personal portfolio website of Parth Jain, an AI engineering student, styled as a Spider-Man comic. Five pages with 3D scenes cover projects, experience, skills and contact details.">
+<meta name="claude:search" content="Personal portfolio website of Parth Jain, an AI engineering student, in a futuristic 2D Spider-Man 2099 style. Five pages cover projects, experience, skills and contact details, with tracking brackets and red and blue colour splits.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="Parth Jain builds LLM applications, AI agents and apps. Final-year B.Tech student in Jaipur.">
 <meta property="og:title" content="Parth Jain">
 <meta property="og:description" content="Parth Jain builds LLM applications, AI agents and apps. Final-year B.Tech student in Jaipur.">
-<meta name="theme-color" content="#d3121f">
+<meta name="theme-color" content="#080614">
 <link rel="icon" href="assets/spider.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow:wght@500;600;700&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500&family=Tektur:wght@600&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 <script>try { sessionStorage.getItem('seen') || document.documentElement.classList.add('loading'); } catch {}</script>
 </head>
@@ -31,43 +31,45 @@
     <a href="about.html">About</a>
     <a href="contact.html">Contact</a>
   </nav>
+  <p class="clock read" aria-hidden="true"></p>
 </header>
 
 <main id="main">
-<section class="opener cover">
-  <div class="stage" data-scene="mask" role="img" aria-label="A 3D Spider-Man mask in front of a night skyline. It turns to follow your pointer."></div>
-  <div class="title">
-    <h1>Parth Jain</h1>
-    <p class="bubble">I build AI that sees, listens and answers back.</p>
+<section class="hero">
+  <a class="target" href="projects.html#techdawn"><i></i><span>TechDawn</span></a>
+  <a class="target" href="projects.html#leads"><i></i><span>Lead Qualification</span></a>
+  <a class="target" href="projects.html#netra"><i></i><span>Netra</span></a>
+  <a class="target" href="projects.html#pc"><i></i><span>PC Assistant</span></a>
+  <div class="intro">
+    <p>I build AI that sees, listens and answers back: LLM applications, AI agents and the backend services behind them.</p>
+  </div>
+  <div class="words">
+    <h1><span class="split" data-t="Parth">Parth</span><br><span class="split" data-t="Jain">Jain</span></h1>
     <p class="actions">
       <a class="button" href="projects.html">See my projects</a>
-      <a class="button light" href="Parth_Jain_Resume.pdf" target="_blank" rel="noopener">Open my resume</a>
+      <a class="button ghost" href="Parth_Jain_Resume.pdf" target="_blank" rel="noopener">Open my resume</a>
     </p>
   </div>
 </section>
-<div class="page">
-  <section class="panel seven">
-    <h2>By day, a student in Jaipur</h2>
-    <p>I'm in the final year of a B.Tech in computer science, specialising in AI and machine learning. I make LLM applications, AI agents and the backend services that run them.</p>
-    <p>Right now I'm open to internships and collaborations.</p>
-    <a class="more" href="about.html">More about me</a>
-  </section>
-  <section class="panel five yellow dots">
-    <h2>New: TechDawn</h2>
-    <p>My Android app gives you one short tech news edition each morning, picked overnight by an AI.</p>
-    <a class="more" href="projects.html#techdawn">Read about TechDawn</a>
-  </section>
-  <section class="panel five blue">
-    <h2>AI intern, summer 2026</h2>
-    <p>At InfoBeans Technologies I built an AI platform that talks to sales leads and qualifies them.</p>
-    <a class="more" href="experience.html">See my experience</a>
-  </section>
-  <section class="panel seven red dots">
-    <h2>Got a project? Send the signal</h2>
-    <p>Tell me what you want to build.</p>
-    <a class="more" href="contact.html">Contact me</a>
-  </section>
-</div>
+<section class="band red">
+  <div class="cols">
+    <h2 style="grid-column: span 5"><span class="split" data-t="Final year, Jaipur">Final year, Jaipur</span></h2>
+    <div style="grid-column: span 7">
+      <p class="lede">I study computer science at Poornima University, specialising in AI and machine learning. In summer 2026 I was an AI intern at InfoBeans Technologies.</p>
+      <p class="lede" style="margin-top: 22px">Right now I'm open to internships and collaborations.</p>
+      <p class="actions"><a class="button" href="contact.html">Contact me</a></p>
+    </div>
+  </div>
+</section>
+<section class="band">
+  <h2><span class="split" data-t="Projects">Projects</span></h2>
+  <ul class="index" style="margin-top: 36px">
+    <li><a href="projects.html#techdawn"><h3><span class="split" data-t="TechDawn">TechDawn</span></h3><p class="soft">An Android app with one short tech news edition each morning, picked overnight by an AI.</p><p class="read">Kotlin, Python, Gemini</p></a></li>
+    <li><a href="projects.html#leads"><h3><span class="split" data-t="AI Lead Qualification Platform">AI Lead Qualification Platform</span></h3><p class="soft">An AI agent that talks to sales leads and works out which ones to follow up.</p><p class="read">FastAPI, LangChain</p></a></li>
+    <li><a href="projects.html#netra"><h3><span class="split" data-t="Netra">Netra</span></h3><p class="soft">An assistant that describes the surroundings of visually impaired people.</p><p class="read">OpenCV, Gemini, AWS</p></a></li>
+    <li><a href="projects.html#pc"><h3><span class="split" data-t="PC Assistant">PC Assistant</span></h3><p class="soft">A desktop assistant that turns what you say into actions on your computer.</p><p class="read">Gemini, MongoDB</p></a></li>
+  </ul>
+</section>
 </main>
 
 <footer>
@@ -77,10 +79,8 @@
     <li><a href="mailto:parthjain2005@gmail.com">Email</a></li>
     <li><a href="Parth_Jain_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
   </ul>
-  <p>Spider-Man belongs to Marvel. This is a fan-made theme, not an official site. The 2099 spider symbol was drawn by bashiyrmc.</p>
+  <p>Spider-Man 2099 belongs to Marvel. This is a fan-made theme, not an official site. Spider symbol drawn by bashiyrmc.</p>
 </footer>
-<script src="assets/three.min.js" defer></script>
-<script src="assets/scenes.js" defer></script>
 <script src="assets/site.js" defer></script>
 </body>
 </html>

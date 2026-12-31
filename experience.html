@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <title>Experience of Parth Jain</title>
-<meta name="claude:search" content="Personal portfolio website of Parth Jain, an AI engineering student, styled as a Spider-Man comic. Five pages with 3D scenes cover projects, experience, skills and contact details.">
+<meta name="claude:search" content="Personal portfolio website of Parth Jain, an AI engineering student, in a futuristic 2D Spider-Man 2099 style. Five pages cover projects, experience, skills and contact details, with tracking brackets and red and blue colour splits.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="AI intern at InfoBeans Technologies, trainee at LinuxWorld, B.Tech in Computer Science (AIML).">
 <meta property="og:title" content="Experience of Parth Jain">
 <meta property="og:description" content="AI intern at InfoBeans Technologies, trainee at LinuxWorld, B.Tech in Computer Science (AIML).">
-<meta name="theme-color" content="#d3121f">
+<meta name="theme-color" content="#080614">
 <link rel="icon" href="assets/spider.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&family=Barlow:wght@500;600;700&family=JetBrains+Mono&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&family=Geist:wght@400;500&family=Tektur:wght@600&display=swap">
 <link rel="stylesheet" href="assets/style.css">
 <script>try { sessionStorage.getItem('seen') || document.documentElement.classList.add('loading'); } catch {}</script>
 </head>
@@ -31,47 +31,67 @@
     <a href="about.html">About</a>
     <a href="contact.html">Contact</a>
   </nav>
+  <p class="clock read" aria-hidden="true"></p>
 </header>
 
 <main id="main">
-<section class="opener ">
-  <div class="stage" data-scene="swing" role="img" aria-label="A 3D Spider-Man swinging on a web through a city at night."></div>
-  <div class="title">
-    <h1>Experience</h1>
-    <p class="caption">From a first traineeship in 2024 to an AI internship in 2026.</p>
-  </div>
+<section class="top">
+  <h1><span class="split" data-t="Experience">Experience</span></h1>
+  <span class="echo" aria-hidden="true"><b>Experience</b></span>
+  <span class="echo" aria-hidden="true"><b>Experience</b></span>
+  <span class="echo" aria-hidden="true"><b>Experience</b></span>
+  <p>An AI internship in 2026, a traineeship in 2024 and a degree that ends in 2027.</p>
 </section>
 
-<div class="page">
-  <article class="panel eight">
-    <h2>AI Intern</h2>
-    <p class="stack">InfoBeans Technologies Ltd., May to July 2026</p>
-    <ul class="facts">
-      <li>Developed an <a href="projects.html">AI lead qualification platform</a> that automates qualification and conversations with leads.</li>
+<section class="band">
+  <div class="years head read" aria-hidden="true"><span>2021</span><span>2022</span><span>2023</span><span>2024</span><span>2025</span><span>2026</span><span>2027</span></div>
+  <div class="sched" role="img" aria-label="Timeline by year: Class X in 2021, Class XII in 2023, B.Tech from 2023 to 2027, LinuxWorld in 2024 and InfoBeans in 2026.">
+    <p class='end' style="--a: 5">InfoBeans, AI Intern</p>
+    <div class="years"><i class="hot" style="grid-column: 6 / 7"></i></div>
+    <p style="--a: 3">LinuxWorld, Trainee</p>
+    <div class="years"><i class="hot" style="grid-column: 4 / 5"></i></div>
+    <p style="--a: 2">B.Tech, Poornima University</p>
+    <div class="years"><i class="" style="grid-column: 3 / 8"></i></div>
+    <p style="--a: 2">Class XII</p>
+    <div class="years"><i class="dim" style="grid-column: 3 / 4"></i></div>
+    <p style="--a: 0">Class X</p>
+    <div class="years"><i class="dim" style="grid-column: 1 / 2"></i></div>
+  </div>
+</section>
+<section class="band">
+  <article class="cols job">
+    <div>
+      <h2><span class="split" data-t="AI Intern">AI Intern</span></h2>
+      <p class="soft" style="margin-top: 14px">InfoBeans Technologies Ltd.<br>May to July 2026</p>
+    </div>
+    <ul>
+      <li>Developed an <a href="projects.html#leads">AI lead qualification platform</a> that automates qualification and conversations with leads.</li>
       <li>Designed its modular agent architecture, covering workflows, memory, prompt management and AI service integration.</li>
       <li>Built the FastAPI services that connect the AI workflows to the application and its data.</li>
     </ul>
   </article>
-  <article class="panel four yellow dots">
-    <h2>Trainee</h2>
-    <p class="stack">LinuxWorld, May to June 2024</p>
-    <ul class="facts">
+  <article class="cols job">
+    <div>
+      <h2><span class="split" data-t="Trainee">Trainee</span></h2>
+      <p class="soft" style="margin-top: 14px">LinuxWorld<br>May to June 2024</p>
+    </div>
+    <ul>
       <li>Built AI and automation applications in Python.</li>
       <li>Developed speech-enabled applications with speech recognition and text-to-speech.</li>
       <li>Integrated APIs and databases.</li>
     </ul>
   </article>
-  <section class="panel six blue">
-    <h2>B.Tech in Computer Science (AIML)</h2>
-    <p class="stack">Poornima University, Jaipur, 2023 to 2027</p>
-    <p>I'm in my final year, with a CGPA of 7.77.</p>
-  </section>
-  <section class="panel six">
-    <h2>School</h2>
-    <p><b>Class XII (CBSE), 2023</b><br>Mahaveer Public School, Jaipur</p>
-    <p><b>Class X (CBSE), 2021</b><br>Sunbeam School Lahartara, Varanasi</p>
-  </section>
-</div>
+  <article class="cols job">
+    <div>
+      <h2><span class="split" data-t="B.Tech">B.Tech</span></h2>
+      <p class="soft" style="margin-top: 14px">Poornima University, Jaipur<br>2023 to 2027</p>
+    </div>
+    <ul>
+      <li>Computer Science (AIML), now in my final year, with a CGPA of 7.77.</li>
+      <li>Before that: Class XII (CBSE) at Mahaveer Public School, Jaipur, in 2023, and Class X (CBSE) at Sunbeam School Lahartara, Varanasi, in 2021.</li>
+    </ul>
+  </article>
+</section>
 </main>
 
 <footer>
@@ -81,10 +101,8 @@
     <li><a href="mailto:parthjain2005@gmail.com">Email</a></li>
     <li><a href="Parth_Jain_Resume.pdf" target="_blank" rel="noopener">Resume</a></li>
   </ul>
-  <p>Spider-Man belongs to Marvel. This is a fan-made theme, not an official site. The 2099 spider symbol was drawn by bashiyrmc.</p>
+  <p>Spider-Man 2099 belongs to Marvel. This is a fan-made theme, not an official site. Spider symbol drawn by bashiyrmc.</p>
 </footer>
-<script src="assets/three.min.js" defer></script>
-<script src="assets/scenes.js" defer></script>
 <script src="assets/site.js" defer></script>
 </body>
 </html>
